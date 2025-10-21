@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>React Example Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@latest",
+        "react-dom": "https://esm.sh/react-dom@latest",
+        "react-dom/client": "https://esm.sh/react-dom@latest/client",
+        "react/jsx-runtime": "https://esm.sh/react@latest/jsx-runtime",
+        "@mui/material": "https://esm.sh/@mui/material@latest?external=react,react-dom"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel" data-type="module">
+    import * as React from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { Card, CardContent, Avatar, Typography, Box, Link }  from '@mui/material';
+
+    function PersonData(props) {
+      const {name, webfinger, summary, avatarUrl} = props
+
+      return (
+        <Card sx={{ maxWidth: 400, margin: 'auto' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              pt: 3,
+              pb: 2
+            }}
+          >
+            <Avatar
+              alt={name}
+              src={avatarUrl}
+              sx={{ width: 80, height: 80, mb: 2 }}
+            />
+
+            <Typography variant="h5" component="div">
+              {name}
+            </Typography>
+
+            <Link
+              href={`web+acct:${webfinger}`}
+              variant="body2"
+              color="text.secondary"
+              underline="hover"
+            >
+              {webfinger}
+            </Link>
+          </Box>
+
+          <CardContent>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              component="div"
+              dangerouslySetInnerHTML={{ __html: summary }}>
+            </Typography>
+          </CardContent>
+        </Card>
+      )
+    }
+
+    function App(props) {
+      return (
+        <PersonData
+          name="Evan Prodromou"
+          webfinger="evan@social.example"
+          summary="The author of this code!"
+          avatarUrl="./evan-prodromou-avatar.jpg" />
+      )
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+</body></html>
